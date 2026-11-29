@@ -1,18 +1,28 @@
 class Solution {
     public double myPow(double x, int n) {
+        if(n == 0) return 1.0;
+        if(x == 0) return 0.0;
+        if(x == 1) return 1.0;
 
-        long N = n;
+        long binForm = n;
+        boolean negative = false;
 
-        if (N < 0) {
-            x = 1 / x;
-            N = -N;
+        if(n < 0){
+            negative = true;
+            binForm = -binForm;
         }
 
-        double ans = 1;
-        for(long i=1;i<=N;i++){
-            ans=ans*x;
+        double ans = 1.0;
+
+        while(binForm > 0){
+            if(binForm % 2 == 1){
+                ans *= x;
+            }
+            x *= x;
+            binForm /= 2;
         }
-        return ans;
+
+        return negative ? 1.0 / ans : ans;
     }
 }
 
