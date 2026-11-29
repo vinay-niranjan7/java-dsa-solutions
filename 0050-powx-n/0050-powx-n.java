@@ -1,12 +1,16 @@
 class Solution {
     public double myPow(double x, int n) {
-        if (n < 0) {
+
+        long N = n;
+
+        if (N < 0) {
             x = 1 / x;
-            n = -n;
+            N = -N;
         }
-        double ans=1;
-        for(int i=1;i<=n;i++){
-            ans*=x;
+
+        double ans = 1;
+        for(long i=1;i<=N;i++){
+            ans=ans*x;
         }
         return ans;
     }
