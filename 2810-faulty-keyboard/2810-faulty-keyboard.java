@@ -1,23 +1,14 @@
 class Solution {
-    private void reverseString(int start, int end, StringBuilder str) {
-        while (start < end) {
-            char temp = str.charAt(start);
-            str.setCharAt(start, str.charAt(end));
-            str.setCharAt(end, temp);
-
-            start++;
-            end--;
-        }
-    }
-
     public String finalString(String s) {
-        StringBuilder str = new StringBuilder(s);
+        StringBuilder str = new StringBuilder();
 
-        for (int i = 0; i < str.length(); i++) {
-            if (str.charAt(i) == 'i') {
-                str.deleteCharAt(i);
-                reverseString(0, i - 1, str);
-                i = -1;
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+
+            if (ch == 'i') {
+                str.reverse();
+            } else {
+                str.append(ch);
             }
         }
 
