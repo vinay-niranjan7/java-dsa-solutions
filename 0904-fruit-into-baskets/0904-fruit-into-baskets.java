@@ -1,18 +1,33 @@
 class Solution {
     public int totalFruit(int[] fruits) {
-        int max=0;
-        for(int i=0; i<fruits.length; i++){
-            HashSet<Integer> set = new HashSet<>();
-            for(int j=i; j<fruits.length; j++){
-                set.add(fruits[j]);
-                if(set.size()<=2){
-                    max=Math.max(max,j-i+1);
+        int n = fruits.length;
+        int maxFruits = 0;
+        int L = 0;
+
+        while (L < n) {
+            int[] freq = new int[ fruits.length + 1 ];
+            int types = 0;
+            int R = L;
+
+            while (R < n) {
+                if (freq[fruits[R]] == 0) {
+                    types++;
                 }
-                else
+
+                freq[fruits[R]]++;
+
+                if (types > 2) {
                     break;
+                }
+
+                maxFruits = Math.max(maxFruits, R - L + 1);
+                R++;
             }
+
+            L++;
         }
-        return max;
+
+        return maxFruits;
     }
 }
 
