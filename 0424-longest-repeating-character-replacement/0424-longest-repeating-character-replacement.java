@@ -9,14 +9,8 @@ class Solution {
             hash[s.charAt(r) - 'A']++;
             maxFreq = Math.max(maxFreq, hash[s.charAt(r) - 'A']);
 
-            while ((r - l + 1) - maxFreq > k) {
+            if ((r - l + 1) - maxFreq > k) {
                 hash[s.charAt(l) - 'A']--;
-
-                maxFreq = 0;
-                for (int i = 0; i < 26; i++) {
-                    maxFreq = Math.max(maxFreq, hash[i]);
-                }
-
                 l++;
             }
 
@@ -27,6 +21,7 @@ class Solution {
         return maxLen;
     }
 }
+
 
 // Synced seamlessly with LeetHub Pro
 // Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
