@@ -2,25 +2,29 @@ class Solution {
     public String minWindow(String s, String t) {
         int minLen = Integer.MAX_VALUE;
         int startIdx=-1;
-        for(int i=0; i<s.length(); i++){
-            int hash[] = new int[256];
-            for(int k=0; k<t.length(); k++){
-                hash[t.charAt(k)]++;
+        int l=0,r=0,cnt=0;
+        int hash[] = new int[256];
+        for(int k=0; k<t.length(); k++){
+            hash[t.charAt(k)]++;
+        }
+        while( r <s.length() ){
+        
+            if(hash[s.charAt(r)] > 0){
+                cnt++;
             }
-            int cnt=0;
-            for(int j=i; j<s.length(); j++){
-                if(hash[s.charAt(j)] > 0){
-                    cnt++;
+            hash[s.charAt(r)]--;
+            while(cnt == t.length()){
+                if(r-l+1 < minLen){
+                    minLen=r-l+1; 
+                    startIdx=l;
                 }
-                hash[s.charAt(j)]--;
-                if(cnt == t.length()){
-                    if(j-i+1 < minLen){
-                        minLen=j-i+1; 
-                        startIdx=i;
-                    }
-                    break;
+                hash[s.charAt(l)]++;
+                if(hash[s.charAt(l)] > 0){
+                    cnt--;
                 }
+                l++;
             }
+            r++;
         }
         if (startIdx == -1) return "";
         return s.substring(startIdx, startIdx + minLen);
