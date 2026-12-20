@@ -1,17 +1,30 @@
 class Solution {
     public int numSubarraysWithSum(int[] nums, int goal) {
+        return countAtMost(nums, goal)
+             - countAtMost(nums, goal - 1);
+    }
 
-        HashMap<Integer, Integer> map = new HashMap<>();
-        map.put(0, 1);
-
+    private int countAtMost(int[] nums, int limit) {
+ 
+        if (limit < 0) 
+            return 0;
+ 
+        int l = 0;
+        int r = 0;
         int sum = 0;
-        int ans = 0;
-        for (int i=0; i<nums.length; i++) {
-            sum += nums[i];
-            ans += map.getOrDefault(sum-goal, 0);
-            map.put(sum,map.getOrDefault(sum,0)+1);
+        int count = 0;
+ 
+        while(r < nums.length){
+            sum += nums[r];
+ 
+            while(sum > limit){
+                sum = sum - nums[l];
+                l++;
+            }
+            count += r-l+1;
+            r++;
         }
-        return ans;
+        return count;
     }
 }
 
