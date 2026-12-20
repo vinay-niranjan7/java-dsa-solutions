@@ -1,18 +1,29 @@
 class Solution {
     public int numberOfSubarrays(int[] nums, int k) {
-        int ans=0;
-        for(int i=0; i<nums.length; i++){
-            int cnt=0;
-            for(int j=i; j<nums.length; j++){
-                if(nums[j] % 2 !=0){
-                    cnt++;
-                }
-                if(cnt == k){
-                    ans++;
-                }
+        return countAtMost(nums, k)
+             - countAtMost(nums, k - 1);
+    }
+    private int countAtMost(int[] nums, int limit) {
+ 
+        if (limit < 0) 
+            return 0;
+ 
+        int l = 0;
+        int r = 0;
+        int sum = 0;
+        int count = 0;
+ 
+        while(r < nums.length){
+            sum = sum + (nums[r] % 2);
+ 
+            while(sum > limit){
+                sum = sum - (nums[l] % 2);
+                l++;
             }
-        } 
-        return ans;
+            count += r-l+1;
+            r++;
+        }
+        return count;
     }
 }
 
