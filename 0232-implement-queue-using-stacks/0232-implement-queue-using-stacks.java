@@ -8,9 +8,16 @@ class MyQueue {
     
     public void push(int x) {
         int s = stk.size();
+        ArrayDeque<Integer> temp = new ArrayDeque<>();
+
+        while (!stk.isEmpty()) {
+            temp.push(stk.pop());
+        }
+
         stk.push(x);
-        for(int i=0; i<s; i++){
-            stk.addLast(stk.pop());
+
+        while (!temp.isEmpty()) {
+            stk.push(temp.pop());
         }
         
     }
